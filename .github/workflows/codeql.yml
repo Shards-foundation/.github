@@ -128,14 +128,14 @@ jobs:
 
       - name: Initialize CodeQL
         if: inputs.queries == ''
-        uses: github/codeql-action/init@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+        uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           languages: ${{ matrix.language }}
           build-mode: ${{ (matrix.language == 'python' || matrix.language == 'javascript-typescript' || matrix.language == 'javascript' || matrix.language == 'typescript' || matrix.language == 'ruby' || matrix.language == 'actions') && 'none' || 'autobuild' }}
 
       - name: Initialize CodeQL with extra queries
         if: inputs.queries != ''
-        uses: github/codeql-action/init@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+        uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           languages: ${{ matrix.language }}
           build-mode: ${{ (matrix.language == 'python' || matrix.language == 'javascript-typescript' || matrix.language == 'javascript' || matrix.language == 'typescript' || matrix.language == 'ruby' || matrix.language == 'actions') && 'none' || 'autobuild' }}
@@ -204,7 +204,7 @@ jobs:
           PY
 
       - name: Analyze
-        uses: github/codeql-action/analyze@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+        uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           category: codeql-${{ matrix.language }}
           output: ${{ github.workspace }}/codeql-results
